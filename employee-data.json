@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "Amsidh1",
+    "email": "amsidh1@gmail.com",
+    "mobileNumber": 8108551901
+  },
+  {
+    "id": 2,
+    "name": "Amsidh2",
+    "email": "amsidh2@gmail.com",
+    "mobileNumber": 8108551902
+  },
+  {
+    "id": 3,
+    "name": "Amsidh3",
+    "email": "amsidh3@gmail.com",
+    "mobileNumber": 8108551903
+  },
+  {
+    "id": 4,
+    "name": "Amsidh4",
+    "email": "amsidh4@gmail.com",
+    "mobileNumber": 8108551904
+  },
+  {
+    "id": 5,
+    "name": "Amsidh5",
+    "email": "amsidh5@gmail.com",
+    "mobileNumber": 8108551905
+  },
+  {
+    "id": 6,
+    "name": "Amsidh6",
+    "email": "amsidh6@gmail.com",
+    "mobileNumber": 8108551906
+  },
+  {
+    "id": 7,
+    "name": "Amsidh7",
+    "email": "amsidh7@gmail.com",
+    "mobileNumber": 8108551907
+  },
+  {
+    "id": 8,
+    "name": "Amsidh8",
+    "email": "amsidh8@gmail.com",
+    "mobileNumber": 8108551908
+  },
+  {
+    "id": 9,
+    "name": "Amsidh9",
+    "email": "amsidh9@gmail.com",
+    "mobileNumber": 8108551909
+  },
+  {
+    "id": 10,
+    "name": "Amsidh10",
+    "email": "amsidh10@gmail.com",
+    "mobileNumber": 8108551910
+  }
+]

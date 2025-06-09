@@ -1,0 +1,65 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  aws-lambda-s3-sns-app
+
+  Sample SAM Template for aws-lambda-s3-sns-app
+
+# More info about Globals: https://github.com/awslabs/serverless-application-model/blob/master/docs/globals.rst
+Globals:
+  Function:
+    Timeout: 20
+    MemorySize: 512
+
+Resources:
+  EmployeeS3BucketResource:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub ${AWS::StackName}-bucket-${AWS::Region}-${AWS::AccountId}
+  EmployeeSnsTopicResource:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: !Sub ${AWS::StackName}-topic-${AWS::Region}-${AWS::AccountId}
+
+  S3EventAndPublishSNSLambdaFunction:
+    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+    Properties:
+      CodeUri: S3EventAndPublishSNSLambdaFunction
+      Handler: com.amsidh.mvc.HandleS3EventAndPublishToSNSLambdaFunction::handleS3Event
+      Runtime: java17
+      Architectures:
+        - x86_64
+      MemorySize: 512
+      Environment:
+        Variables:
+          EMPLOYEE_SNS_TOPIC: !Ref EmployeeSnsTopicResource
+      Policies:
+        - S3ReadPolicy:
+            BucketName: !Sub ${AWS::StackName}-bucket-${AWS::Region}-${AWS::AccountId}
+        - SNSPublishMessagePolicy:
+            TopicName: !GetAtt EmployeeSnsTopicResource.TopicName
+      Events:
+        S3Event:
+          Type: S3
+          Properties:
+            Bucket: !Ref EmployeeS3BucketResource
+            Events:
+              - s3:ObjectCreated:*
+
+  ConsumeSNSMessageLambdaFunction:
+    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+    Properties:
+      CodeUri: ConsumeSNSMessageLambdaFunction
+      Handler: com.amsidh.mvc.ConsumeSNSMessageLambdaFunction::consumeSNSMessage
+      Runtime: java17
+      Architectures:
+        - x86_64
+      MemorySize: 512
+      Events:
+        SNSEvent:
+          Type: SNS
+          Properties:
+            Topic: !Ref EmployeeSnsTopicResource
+
+
+
